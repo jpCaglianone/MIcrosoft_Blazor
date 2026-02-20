@@ -1,0 +1,39 @@
+﻿@using EventEase.Models
+@inject NavigationManager Navigation
+@using EventEase.Components
+
+@if (Event != null)
+{
+    <div class="card p-3 mb-3 border">
+        <h4>@(Event.Name ?? "Unnamed Event")</h4>
+        <p><strong>Date:</strong> @Event.Date.ToString("dd/MM/yyyy")</p>
+        <p><strong>Location:</strong> @(Event.Location ?? "Unknown")</p>
+
+        <button class="btn btn-primary me-2"
+                @onclick="GoToDetails">
+            Details
+        </button>
+
+        <button class="btn btn-success"
+                @onclick="GoToRegister">
+            Register
+        </button>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public Event? Event { get; set; }
+
+    private void GoToDetails()
+    {
+        if (Event != null)
+            Navigation.NavigateTo($"/event/{Event.Id}");
+    }
+
+    private void GoToRegister()
+    {
+        if (Event != null)
+            Navigation.NavigateTo($"/register/{Event.Id}");
+    }
+}

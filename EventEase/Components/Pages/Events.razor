@@ -1,0 +1,17 @@
+﻿@page "/events"
+@using EventEase.Models
+
+<h3>Event List</h3>
+
+<Virtualize Items="events" Context="ev">
+    <EventCard Event="ev" />
+</Virtualize>
+
+@code {
+    private List<Event> events = new();
+
+    protected override void OnInitialized()
+    {
+        events = EventRepository.GetEvents();
+    }
+}
